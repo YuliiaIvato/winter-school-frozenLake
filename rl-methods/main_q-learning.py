@@ -15,13 +15,13 @@ import matplotlib.pyplot as plt
 # ==========================================
 # ⚙️ CONFIGURATION
 # ==========================================
-ENV_NAME = "Taxi-v3"
-TRAIN_EPISODES = 2000
+ENV_NAME = "FrozenLake-v1"
+TRAIN_EPISODES = 5000
 MAX_STEPS = 100
 LEARNING_RATE = 0.7
 DISCOUNT_RATE = 0.95
 EPSILON_START = 1.0
-EPSILON_DECAY = 0.005
+EPSILON_DECAY = 0.001
 EPSILON_MIN = 0.01
 
 def save_plots(rewards):
@@ -56,7 +56,7 @@ def save_plots(rewards):
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     
     # 4. Save with the new dynamic filename
-    filename = f"{folder_path}/taxi_q-learning_metrics_{timestamp}.png"
+    filename = f"{folder_path}/Learning_metrics_{timestamp}.png"
     
     plt.savefig(filename)
     print(f"📊 Metrics saved to {filename}")
@@ -131,9 +131,9 @@ def train_agent():
             
             if terminated or truncated:
                 break
+    
+
         
-        # End of Episode: Save metric and decay epsilon
-        rewards_history.append(episode_reward)
         epsilon = max(EPSILON_MIN, epsilon - EPSILON_DECAY)
         
     env.close()
